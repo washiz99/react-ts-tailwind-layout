@@ -1,4 +1,5 @@
 import logo from "../assets/react.svg";
+import { Link } from "react-router-dom";
 
 const Header = () => {
   return (
@@ -10,15 +11,8 @@ const Header = () => {
         </div>
         <nav>
           <ul className="flex space-x-6">
-            <li>
-              <a href="#" className="hover:text-gray-200">Home</a>
-            </li>
-            <li>
-              <a href="#" className="hover:text-gray-200">About</a>
-            </li>
-            <li>
-              <a href="#" className="hover:text-gray-200">Contact</a>
-            </li>
+            <Link to="/" className="hover:text-gray-200">Home</Link>
+            <Link to="/about" className="hover:text-gray-200">About</Link>
           </ul>
         </nav>
       </div>
