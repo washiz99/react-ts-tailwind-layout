@@ -14,19 +14,14 @@ export default function Home() {
         <p>ここがホーム画面です。</p>
       </div>
       <div className="card">
-        <button
-          className="text-white bg-blue-700 rounded-sm"
-          onClick={clickCount}
-        >
+        <button className="text-white bg-blue-700 rounded-sm" onClick={clickCount}>
           count is {count}
         </button>
         <p>
           Edit <code>src/App.tsx</code> and save to test HMR
         </p>
       </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <p className="read-the-docs">Click on the Vite and React logos to learn more</p>
     </>
   );
 }
