@@ -4,6 +4,7 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import Layout from "./components/Layout";
 import Settings from "./pages/Settings";
+import Calculator from "./pages/Calculator";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/about" element={<About />} />
+          <Route path="/calculator" element={<Calculator />} />
         </Routes>
       </Layout>
     </BrowserRouter>

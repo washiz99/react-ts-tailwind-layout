@@ -1,6 +1,6 @@
 import logo from "../assets/react.svg";
 import { Link } from "react-router-dom";
-import { Home, Info, Settings, Menu, ChevronRight } from "lucide-react";
+import { Home, Info, Settings, Menu, ChevronRight, Calculator } from "lucide-react";
 import { useState } from "react";
 
 function Layout({ children }: { children: React.ReactNode }) {
@@ -10,43 +10,40 @@ function Layout({ children }: { children: React.ReactNode }) {
     { icon: <Home size={32} />, label: "Home", path: "/" },
     { icon: <Settings size={32} />, label: "Settings", path: "/settings" },
     { icon: <Info size={32} />, label: "About", path: "/about" },
+    { icon: <Calculator size={32} />, label: "Calculator", path: "/calculator" },
   ];
 
   return (
-    <div className="min-h-screen grid grid-rows-[auto_1fr_auto] grid-cols-[auto_1fr]">
+    <div className="grid grid-rows-[auto_1fr_auto] grid-cols-[auto_1fr] min-h-[100lvh]">
       {/* Header */}
-      <header className="col-span-2 bg-gray-800 text-white p-2">
+      <header className="col-span-2 bg-gray-800 text-white">
         <div className="max-w-6xl mx-16 flex justify-between items-center p-4">
           <div className="flex items-center space-x-4">
-            <img src={logo} alt="Logo" className="h-8 w-auto rounded-lg object-contain" />
+            <img src={logo} alt="Logo" className="h-10 w-auto rounded-lg object-contain" />
             <h1 className="text-xl font-bold">My Website</h1>
           </div>
         </div>
       </header>
 
       {/* Navi */}
-      <aside className={`h-full ${isOpen ? "w-64" : "w-16"}`}>
-        <div className="flex flex-col h-full bg-gray-200">
-          <button onClick={() => setIsOpen(!isOpen)} className="items-center p-3 mt-2 rounded-lg transition">
-            {isOpen ? <Menu size={32} /> : <ChevronRight size={32} />}
-          </button>
-
-          <ul className="space-y-2 mt-3 flex-1">
-            {menuItems.map((item, index) => (
-              <li
-                key={index}
-                className="flex items-center gap-3 pt-4 pl-3 transition-all duration-300 ease-in-out overflow-hidden"
-              >
+      <aside className={`${isOpen ? "w-64" : "w-12"}`}>
+        <button onClick={() => setIsOpen(!isOpen)} className="p-2">
+          {isOpen ? <Menu size={32} /> : <ChevronRight size={32} />}
+        </button>
+        <ul>
+          {menuItems.map((item, index) => (
+            <li key={index}>
+              <Link to={item.path} className="flex items-center p-2 gap-3">
                 {item.icon}
-                <div className="">{isOpen && <Link to={item.path}>{item.label}</Link>}</div>
-              </li>
-            ))}
-          </ul>
-        </div>
+                {isOpen && item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </aside>
 
       {/* Contents */}
-      <main className="">{children}</main>
+      <main className="border-l-1 border-gray-400">{children}</main>
 
       {/* Footer */}
       <footer className="col-span-2 bg-gray-800 text-gray-300">
